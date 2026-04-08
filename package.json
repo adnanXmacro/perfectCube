@@ -1,0 +1,73 @@
+{
+  "name": "perfectcube",
+  "version": "1.0.0",
+  "description": "PerfectCube Minecraft Launcher by projectAdnan",
+  "main": "electron/main.js",
+  "homepage": "./",
+  "scripts": {
+    "start": "concurrently \"npm run react-start\" \"wait-on http://localhost:3000 && electron .\"",
+    "react-start": "react-scripts start",
+    "react-build": "react-scripts build",
+    "build": "npm run react-build && electron-builder",
+    "electron": "electron .",
+    "dev": "concurrently \"npm run react-start\" \"wait-on http://localhost:3000 && nodemon --exec electron . --watch electron\""
+  },
+  "dependencies": {
+    "@xmcl/installer": "*",
+    "axios": "^1.6.0",
+    "framer-motion": "^10.16.0",
+    "minecraft-launcher-core": "^3.8.0",
+    "msmc": "^4.1.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.18.0",
+    "react-scripts": "5.0.1",
+    "systeminformation": "^5.21.0"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0",
+    "electron": "^27.0.0",
+    "electron-builder": "^24.6.0",
+    "nodemon": "^3.0.0",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.projectadnan.perfectcube",
+    "productName": "PerfectCube",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "build/**/*",
+      "electron/**/*",
+      "node_modules/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "public/icon.ico"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "public/icon.icns"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "public/icon.png"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "projectAdnan",
+      "repo": "perfectcube"
+    }
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version"
+    ]
+  }
+}
